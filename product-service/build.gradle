@@ -1,0 +1,11 @@
+
+
+dependencies {
+    implementation project(':common-dto')
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc:4.2.0'
+    implementation 'org.springframework.boot:spring-boot-starter-aspectj:4.2.0'
+    implementation 'io.github.resilience4j:resilience4j-spring-boot4:2.4.0'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:4.2.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

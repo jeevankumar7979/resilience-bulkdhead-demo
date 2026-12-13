@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 5
+
+spring:
+  virtual:
+    threads:
+      enabled: false
+
+rating-service:
+  url: http://localhost:8081
+
+http:
+  client:
+    connect-timeout: 2s
+    read-timeout: 5s
+
+resilience4j:
+  bulkhead:
+    instances:
+      ratingService:
+        max-concurrent-calls: 3
+        max-wait-duration: 0

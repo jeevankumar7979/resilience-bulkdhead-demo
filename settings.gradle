@@ -1,0 +1,3 @@
+rootProject.name = 'bulkhead-demo'
+include 'common-dto', 'rating-service'
+include 'product-service'

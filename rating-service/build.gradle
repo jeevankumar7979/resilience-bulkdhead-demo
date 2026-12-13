@@ -1,0 +1,4 @@
+dependencies {
+    implementation project(':common-dto')
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc:4.2.0'
+}
