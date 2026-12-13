@@ -2,6 +2,9 @@ package com.jeevankumar.client;
 
 import com.jeevankumar.dto.ProductRatingDto;
 import io.github.resilience4j.bulkhead.annotation.Bulkhead;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
+import io.github.resilience4j.retry.annotation.Retry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,7 +32,10 @@ public class RatingClient {
         this.restClient = RestClient.builder().baseUrl(baseUrl).requestFactory(requestFactory).build();
     }
 
-    @Bulkhead(name = "ratingService", fallbackMethod = "ratingFallback")
+    @Bulkhead(name = "ratingService")
+    @Retry(name = "ratingService", fallbackMethod = "ratingFallback")
+    @CircuitBreaker(name = "ratingService")
+    @RateLimiter(name = "ratingService", fallbackMethod = "ratingFallback")
     public ProductRatingDto getRating(int productId) {
         return restClient.get()
                 .uri("/ratings/{productId}", productId)
@@ -37,7 +43,7 @@ public class RatingClient {
                 .body(ProductRatingDto.class);
     }
 
-    // Runs when the bulkhead is full (BulkheadFullException) or the call fails/times out
+    // Runs when retries are exhausted or the bulkhead is full.
     public ProductRatingDto ratingFallback(int productId, Exception ex) {
         log.warn("Rating unavailable for product {} ({}), returning product without rating",
                 productId, ex.getClass().getSimpleName());
